@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: opentelemetry-exporter-otlp-proto-http
-  version: "1.45.1"
+  version: "1.45.3"
   version_minor: ${{ (version | split('.'))[:2] | join('.') }}
 
 package:
@@ -11,10 +11,10 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/opentelemetry_exporter_otlp_proto_http-${{ version }}.tar.gz
-  sha256: 45c218405ce3fd879596924b1874bf9a8f6880206d61065c5a912c8e5c297fb7
+  sha256: d1d2a4eacd8c68de8c884ec90c6980e69c8dd206b9bf0c82356adee47e26f936
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -43,9 +43,9 @@ tests:
         - opentelemetry.exporter
         - opentelemetry.exporter.otlp.proto.http
       pip_check: true
-      python_version: 
-       - ${{ python_min }}.*
-       - '*'
+      python_version:
+        - ${{ python_min }}.*
+        - '*'
 
 about:
   summary: OpenTelemetry Collector Protobuf over HTTP Exporter
