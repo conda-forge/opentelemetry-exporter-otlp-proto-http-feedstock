@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: opentelemetry-exporter-otlp-proto-http
-  version: "1.45.1"
+  version: "1.46.1"
   version_minor: ${{ (version | split('.'))[:2] | join('.') }}
 
 package:
@@ -11,10 +11,10 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/opentelemetry_exporter_otlp_proto_http-${{ version }}.tar.gz
-  sha256: 45c218405ce3fd879596924b1874bf9a8f6880206d61065c5a912c8e5c297fb7
+  sha256: 3f568c0942f0ed12f9b51a416722d0d562830b4a387102ed64fb2b216023f957
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -31,8 +31,8 @@ requirements:
     - opentelemetry-api >=1.15,<2.dev0
     - opentelemetry-proto ${{ version }}.*
     - opentelemetry-sdk ${{ version_minor }}.*
-    - opentelemetry-exporter-http-transport 0.66b1.*
-    - opentelemetry-exporter-otlp-common 0.66b1.*
+    - opentelemetry-exporter-http-transport 0.67b1.*
+    - opentelemetry-exporter-otlp-common 0.67b1.*
     - opentelemetry-exporter-otlp-proto-common ${{ version }}.*
     - requests >=2.7,<3.dev0
 
